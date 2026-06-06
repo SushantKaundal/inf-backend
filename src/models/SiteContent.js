@@ -15,6 +15,19 @@ const siteContentSchema = new mongoose.Schema(
     vision: String,
     coreObjectives: [String],
     workActions: [String],
+    focusAreas: [
+      {
+        slug: String,
+        title: String,
+        icon: String,
+        pageEnabled: { type: Boolean, default: true },
+        tagline: String,
+        summary: String,
+        intro: String,
+        commitments: [String],
+        priorities: [String],
+      },
+    ],
     initiatives: [
       {
         title: String,
@@ -24,15 +37,28 @@ const siteContentSchema = new mongoose.Schema(
     ],
     supportCategories: [String],
     interestedAreas: [String],
-    officeBearers: [{ name: String, role: String }],
-    spokespersons: [{ name: String, role: String }],
+    officeBearers: [{ name: String, role: String, photoUrl: String }],
+    spokespersons: [{ name: String, role: String, photoUrl: String }],
     joinTeams: [String],
     donationAmounts: [String],
+    newsPage: {
+      featuredVideoUrl: String,
+      featuredVideoPosterUrl: String,
+      featuredTitle: String,
+      featuredSubtitle: String,
+    },
+    newsEventSections: [
+      {
+        title: String,
+        thumbnailUrl: String,
+      },
+    ],
     newsItems: [
       {
         category: String,
         title: String,
         description: String,
+        thumbnailUrl: String,
       },
     ],
     contact: {

@@ -2,15 +2,54 @@ import SiteContent from "../models/SiteContent.js";
 import { defaultContent } from "../data/defaultContent.js";
 import { sendError, sendSuccess } from "../utils/validation.js";
 
+function mergeLeadershipMembers(members, defaults) {
+  return (members || []).map((member) => {
+    const fallback = defaults.find((item) => item.name === member.name);
+    return {
+      ...member,
+      photoUrl: member.photoUrl || fallback?.photoUrl || "",
+    };
+  });
+}
+
 function formatContent(doc) {
-  if (!doc) return defaultContent;
+  if (!doc) return { ...defaultContent };
   const obj = doc.toObject();
   delete obj._id;
   delete obj.__v;
   delete obj.key;
   delete obj.createdAt;
   delete obj.updatedAt;
-  return obj;
+
+  const merged = { ...defaultContent, ...obj };
+  if (!obj.focusAreas?.length) {
+    merged.focusAreas = defaultContent.focusAreas;
+  }
+  merged.officeBearers = mergeLeadershipMembers(
+    obj.officeBearers,
+    defaultContent.officeBearers,
+  );
+  merged.spokespersons = mergeLeadershipMembers(
+    obj.spokespersons,
+    defaultContent.spokespersons,
+  );
+  if (!obj.newsPage || !Object.keys(obj.newsPage).length) {
+    merged.newsPage = defaultContent.newsPage;
+  } else {
+    merged.newsPage = { ...defaultContent.newsPage, ...obj.newsPage };
+  }
+  if (!obj.newsEventSections?.length) {
+    merged.newsEventSections = defaultContent.newsEventSections;
+  }
+  merged.newsItems = (obj.newsItems?.length ? obj.newsItems : defaultContent.newsItems).map(
+    (item) => ({
+      category: item.category || "",
+      title: item.title || "",
+      description: item.description || "",
+      thumbnailUrl: item.thumbnailUrl || "",
+    }),
+  );
+  return merged;
 }
 
 export async function getPublicContent(req, res) {

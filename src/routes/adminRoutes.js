@@ -10,14 +10,45 @@ import {
   getContactSubmissions,
   getDonationSubmissions,
   getDashboardStats,
+  getDashboardOverview,
 } from "../controllers/adminController.js";
 import { protectAdmin } from "../middleware/auth.js";
+import {
+  leadershipPhotoUpload,
+  newsImageUpload,
+  newsVideoUpload,
+} from "../middleware/upload.js";
+import {
+  uploadLeadershipPhoto,
+  uploadNewsImage,
+  uploadNewsVideo,
+} from "../controllers/uploadController.js";
+
+function handleUpload(uploadMiddleware, handler) {
+  return (req, res) => {
+    uploadMiddleware(req, res, (error) => {
+      if (error) {
+        return res.status(400).json({
+          success: false,
+          message: error.message || "Upload failed",
+          data: {},
+        });
+      }
+      return handler(req, res);
+    });
+  };
+}
 
 const router = Router();
 
 router.use(protectAdmin);
 
+router.post("/upload/leadership-photo", handleUpload(leadershipPhotoUpload, uploadLeadershipPhoto));
+router.post("/upload/news-image", handleUpload(newsImageUpload, uploadNewsImage));
+router.post("/upload/news-video", handleUpload(newsVideoUpload, uploadNewsVideo));
+
 router.get("/stats", getDashboardStats);
+router.get("/dashboard", getDashboardOverview);
 router.get("/content", getAdminContent);
 router.put("/content", updateSiteContent);
 router.post("/content/reset", resetSiteContent);
