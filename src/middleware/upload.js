@@ -8,9 +8,11 @@ const uploadsRoot = path.join(__dirname, "../../uploads");
 
 export const leadershipUploadDir = path.join(uploadsRoot, "leadership");
 export const newsUploadDir = path.join(uploadsRoot, "news");
+export const donationUploadDir = path.join(uploadsRoot, "donation");
 
 fs.mkdirSync(leadershipUploadDir, { recursive: true });
 fs.mkdirSync(newsUploadDir, { recursive: true });
+fs.mkdirSync(donationUploadDir, { recursive: true });
 
 function createUpload({ destination, maxSize, mimePattern, defaultExt, fieldName = "file" }) {
   const storage = multer.diskStorage({
@@ -62,4 +64,11 @@ export const newsVideoUpload = createUpload({
   maxSize: VIDEO_MAX_SIZE,
   mimePattern: /^video\/(mp4|webm|quicktime)$/i,
   defaultExt: ".mp4",
+});
+
+export const donationQrUpload = createUpload({
+  destination: donationUploadDir,
+  maxSize: IMAGE_MAX_SIZE,
+  mimePattern: /^image\/(jpeg|jpg|png|webp)$/i,
+  defaultExt: ".jpg",
 });

@@ -38,3 +38,16 @@ export function uploadNewsVideo(req, res) {
     return sendError(res, 500, error.message || "Unable to upload video");
   }
 }
+
+export function uploadDonationQr(req, res) {
+  try {
+    if (!req.file) {
+      return sendError(res, 400, "QR code image is required");
+    }
+
+    const qrCodeUrl = `/uploads/donation/${req.file.filename}`;
+    return sendSuccess(res, "Donation QR code uploaded", { qrCodeUrl, fileUrl: qrCodeUrl }, 201);
+  } catch (error) {
+    return sendError(res, 500, error.message || "Unable to upload QR code");
+  }
+}

@@ -17,11 +17,13 @@ import {
   leadershipPhotoUpload,
   newsImageUpload,
   newsVideoUpload,
+  donationQrUpload,
 } from "../middleware/upload.js";
 import {
   uploadLeadershipPhoto,
   uploadNewsImage,
   uploadNewsVideo,
+  uploadDonationQr,
 } from "../controllers/uploadController.js";
 
 function handleUpload(uploadMiddleware, handler) {
@@ -46,6 +48,7 @@ router.use(protectAdmin);
 router.post("/upload/leadership-photo", handleUpload(leadershipPhotoUpload, uploadLeadershipPhoto));
 router.post("/upload/news-image", handleUpload(newsImageUpload, uploadNewsImage));
 router.post("/upload/news-video", handleUpload(newsVideoUpload, uploadNewsVideo));
+router.post("/upload/donation-qr", handleUpload(donationQrUpload, uploadDonationQr));
 
 router.get("/stats", getDashboardStats);
 router.get("/dashboard", getDashboardOverview);

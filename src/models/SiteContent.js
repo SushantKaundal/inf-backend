@@ -41,6 +41,15 @@ const siteContentSchema = new mongoose.Schema(
     spokespersons: [{ name: String, role: String, photoUrl: String }],
     joinTeams: [String],
     donationAmounts: [String],
+    donationPage: {
+      qrCodeUrl: String,
+    },
+    homePage: {
+      featuredVideoUrl: String,
+      featuredVideoPosterUrl: String,
+      featuredTitle: String,
+      featuredSubtitle: String,
+    },
     newsPage: {
       featuredVideoUrl: String,
       featuredVideoPosterUrl: String,
@@ -55,10 +64,13 @@ const siteContentSchema = new mongoose.Schema(
     ],
     newsItems: [
       {
+        slug: String,
         category: String,
         title: String,
         description: String,
+        body: String,
         thumbnailUrl: String,
+        publishedAt: String,
       },
     ],
     contact: {
