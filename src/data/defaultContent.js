@@ -2,10 +2,12 @@ export const defaultContent = {
   party: {
     name: "INDIAN NATIONAL FEDERATION PARTY, INDIA",
     shortName: "INF INDIA",
-    website: "www.infiindia.org",
+    website: "infindia",
     sloganHindi: "विभाजित राष्ट्र आगे नहीं बढ़ सकता।",
     sloganEnglish: "A divided Nation cannot move forward.",
     punjabSlogan: "युवा को काम, किसान को दाम",
+    movementSloganEnglish: "Work for youth, fair price for farmers",
+    movementSloganPunjabi: "ਜਵਾਨਾਂ ਨੂੰ ਕੰਮ, ਕਿਸਾਨਾਂ ਨੂੰ ਦਾਮ",
   },
   mission:
     "To build a united, progressive, and corruption-free society by empowering farmers, youth, women, small businesses, and specially abled people through equal opportunities, quality education, modern healthcare, and sustainable economic growth.",

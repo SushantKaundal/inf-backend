@@ -10,6 +10,8 @@ const siteContentSchema = new mongoose.Schema(
       sloganHindi: String,
       sloganEnglish: String,
       punjabSlogan: String,
+      movementSloganEnglish: String,
+      movementSloganPunjabi: String,
     },
     mission: String,
     vision: String,
